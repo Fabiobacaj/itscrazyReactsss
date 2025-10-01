@@ -1,6 +1,16 @@
+import { useRef } from "react";
 import React from "react";
 
 const RefExample = () => {
+   const ref = useRef(null)
+   console.log(ref)
+
+   const handleScroll = () =>{
+    if(!ref || !ref.current){
+      return
+    }
+    ref.current.scrollIntoView({behavior:'smooth',block:'center'})
+   }
   return (
     <>
       <h1>Use Ref</h1>
@@ -10,7 +20,7 @@ const RefExample = () => {
           height: "100vh",
         }}
       >
-        <button className="btn btn-info">Scroll</button>
+        <button className="btn btn-info" onClick={handleScroll}>Scroll</button>
       </div>
 
       <div
@@ -19,7 +29,7 @@ const RefExample = () => {
         }}
       ></div>
 
-      <h2>Testo Testo</h2>
+      <h2 ref={ref}>Testo Testo</h2>
       <div
         style={{
           height: "30vh",

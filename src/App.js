@@ -1,9 +1,12 @@
 import React from 'react'
-import Inizio from './lezioni/3-render-condizionale/inizio/2-render-short-circuit'
-const App = () => {
+import Inizio from './lezioni/6-useReducer/inizio/index';
+  const App = () => {
   return (
+    <div className='App'>
+      <section className='container text-center my-3'>
    <Inizio/>
+   </section>
+   </div>
   )
 }
-
 export default App
