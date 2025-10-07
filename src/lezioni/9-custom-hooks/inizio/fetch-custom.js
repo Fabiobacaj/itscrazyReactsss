@@ -1,24 +1,10 @@
 import React, { useEffect, useState } from "react";
+import useFetch from "./useFetch.js";  
 const url = "https://jsonplaceholder.typicode.com/users";
 const postUrl = "https://jsonplaceholder.typicode.com/posts";
 
 const FetchComponents = () => {
-  const [data, setData] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      setIsLoading(true);
-      try {
-        const response = await fetch(url);
-        const data = await response.json();
-        setData(data);
-      } catch (error) {
-        console.log(error);
-      }
-      setIsLoading(false);
-    })();
-  }, []);
+  const {data,isLoading} = useFetch(url)
   return (
     <div>
       {isLoading ? (
@@ -39,5 +25,9 @@ const FetchComponents = () => {
     </div>
   );
 };
+
+const Post = ()=>{
+  
+}
 
 export default FetchComponents;

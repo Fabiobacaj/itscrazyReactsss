@@ -1,4 +1,4 @@
-import { APRI_MODAL, CHIUDI_MODAL } from "./actions";
+import { APRI_MODAL, CHIUDI_MODAL, UTENTE } from "./actions";
 const reducer = (state, action) => {
   console.log(state, action);
   if (action.type === "PREMO_BOTTONE") {
@@ -16,6 +16,12 @@ const reducer = (state, action) => {
       isModalOpen: false,
       modalContent: action.payload,
     };
+  }
+  if(action.type === UTENTE){
+    return{
+      ...state,
+      utente: action.payload
+    }
   }
   return state;
 };
